@@ -176,17 +176,24 @@ class LogSource:
         self.label = label
         self.path = path
         self._pos = 0
+        self._ino: int | None = None
 
     def read_new_lines(self) -> list[str]:
         lines: list[str] = []
         try:
+            st = self.path.stat()
+            # ファイルが再作成(inode変化)またはtruncateされた場合、先頭から読み直す
+            if st.st_ino != self._ino or st.st_size < self._pos:
+                self._pos = 0
+                self._ino = st.st_ino
             with open(self.path, errors="replace") as f:
                 f.seek(self._pos)
                 for line in f:
                     lines.append(line.rstrip("\n"))
                 self._pos = f.tell()
         except (FileNotFoundError, OSError):
-            pass
+            self._ino = None
+            self._pos = 0
         return lines
 
 
