@@ -437,7 +437,7 @@ class LogPane(Vertical):
         height = text.plain.count("\n") + 1
         table.add_row(text, height=height, key=key)
 
-    def add_lines(self, lines: list[str]) -> None:
+    def add_lines(self, lines: list[str], auto_follow: bool = True) -> None:
         table = self.log_widget
         for line in lines:
             self._all_lines.append(line)
@@ -446,7 +446,8 @@ class LogPane(Vertical):
             idx = len(self._displayed_lines)
             self._displayed_lines.append(line)
             self._add_row(table, self._row_text(idx, line), str(idx))
-        table.scroll_end(animate=False)
+        if auto_follow:
+            table.scroll_end(animate=False)
 
     def apply_filter(self, filter_text: str) -> None:
         self._filter_includes, self._filter_excludes = parse_filter(filter_text)
@@ -672,6 +673,7 @@ class LogViewerApp(App):
         Binding("slash", "toggle_filter", "Filter"),
         Binding("f", "toggle_search", "Find"),
         Binding("tab", "focus_next_pane", "Next pane", show=False, priority=True),
+        Binding("a", "toggle_auto_follow", "Auto-follow"),
         Binding("c", "yank", "Copy"),
         Binding("q", "quit", "Quit"),
     ]
@@ -690,6 +692,7 @@ class LogViewerApp(App):
         self._merged_sel_start: tuple[int, int] | None = None
         self._merged_sel_end: tuple[int, int] | None = None
         self._fullscreen_pane: LogPane | None = None
+        self._auto_follow = True
         self._search = ""
         self._search_matches_merged: list[int] = []
         self._label_colors = {
@@ -844,7 +847,7 @@ class LogViewerApp(App):
         for pane in self.query(LogPane):
             lines = new_by_source.get(pane.source.label, [])
             if lines:
-                pane.add_lines(lines)
+                pane.add_lines(lines, auto_follow=self._auto_follow)
 
         # Collect and sort new lines for merged view
         new_merged: list[tuple[str, str, str]] = []
@@ -869,7 +872,8 @@ class LogViewerApp(App):
                 self._merged_displayed.append((ts, label, line))
                 text = self._merged_row_text(idx, label, line)
                 merged_table.add_row(text, height=text.plain.count("\n") + 1, key=str(idx))
-            merged_table.scroll_end(animate=False)
+            if self._auto_follow:
+                merged_table.scroll_end(animate=False)
 
     def _focused_pane(self) -> LogPane | None:
         focused = self.focused
@@ -885,6 +889,11 @@ class LogViewerApp(App):
         if action == "toggle_fullscreen" and self._mode != "split":
             return False
         return True
+
+    def action_toggle_auto_follow(self) -> None:
+        self._auto_follow = not self._auto_follow
+        state = "ON" if self._auto_follow else "OFF"
+        self.notify(f"Auto-follow: {state}", timeout=1)
 
     def action_toggle_mode(self) -> None:
         new_mode = "merged" if self._mode == "split" else "split"
