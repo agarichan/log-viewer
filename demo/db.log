@@ -1,0 +1,86 @@
+[08:00:02] [32mINFO [0m PostgreSQL 16.1 starting up
+[08:00:02] [32mINFO [0m Data directory: [36m/var/lib/postgresql/data[0m
+[08:00:02] [32mINFO [0m Listening on [36m127.0.0.1:5432[0m
+[08:00:02] [32mINFO [0m Max connections: [36m100[0m
+[08:00:03] [32mINFO [0m New connection from 127.0.0.1 (pid=[36m8421[0m)
+[08:00:03] [32mINFO [0m Database [35m"appdb"[0m opened
+[08:00:03] [32mINFO [0m BEGIN
+[08:00:03] [2m[08:00:03] SELECT version FROM schema_migrations ORDER BY version DESC LIMIT 1[0m
+[08:00:04] [2m[08:00:04] INSERT INTO schema_migrations (version) VALUES ('20240301_add_payments')[0m
+[08:00:04] [32mINFO [0m COMMIT
+[08:00:08] [32mINFO [0m Checkpoint complete: wrote [36m12 buffers[0m
+[08:00:10] [32mINFO [0m [2mSELECT id, name, email FROM users WHERE active = true[0m  ([36m1.2ms[0m)
+[08:00:12] [32mINFO [0m [2mSELECT id, name, email FROM users WHERE active = true[0m  ([36m1.1ms[0m)
+[08:00:15] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 0[0m  ([36m3.4ms[0m)
+[08:00:18] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 50[0m  ([36m3.1ms[0m)
+[08:00:20] [32mINFO [0m [2mINSERT INTO users (name, email) VALUES ($1, $2)[0m  ([36m8.1ms[0m)
+[08:00:21] [32mINFO [0m [2mINSERT INTO email_queue (user_id, template) VALUES ($1, $2)[0m  ([36m2.3ms[0m)
+[08:00:23] [32mINFO [0m [2mSELECT * FROM users WHERE id = 1042[0m  ([36m0.8ms[0m)
+[08:00:25] [33mWARN [0m Slow query ([33m523ms[0m): [2mSELECT * FROM reports JOIN events ON ...[0m
+[08:00:26] [32mINFO [0m [2mSELECT * FROM users WHERE id = 42[0m  ([36m0.9ms[0m)
+[08:00:28] [32mINFO [0m [2mSELECT * FROM orders WHERE user_id = 42 LIMIT 20[0m  ([36m2.1ms[0m)
+[08:00:30] [32mINFO [0m [2mSELECT * FROM users WHERE id = 42[0m  ([36m0.7ms[0m)
+[08:00:32] [32mINFO [0m [2mUPDATE users SET name = $1 WHERE id = 42[0m  ([36m4.5ms[0m)
+[08:00:35] [32mINFO [0m [2mDELETE FROM users WHERE id = 13[0m  ([36m5.2ms[0m)
+[08:00:36] [32mINFO [0m [2mINSERT INTO audit_log (action, target_id) VALUES ($1, $2)[0m  ([36m1.9ms[0m)
+[08:00:38] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:00:42] [32mINFO [0m Connection closed (pid=[36m8421[0m)
+[08:00:45] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 0[0m  ([36m3.2ms[0m)
+[08:00:48] [32mINFO [0m New connection from 127.0.0.1 (pid=[36m8512[0m)
+[08:00:48] [32mINFO [0m [2mINSERT INTO orders (user_id, total) VALUES ($1, $2)[0m  ([36m9.8ms[0m)
+[08:00:50] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:00:53] [32mINFO [0m [2mSELECT * FROM users WHERE id = 77[0m  ([36m0.8ms[0m)
+[08:00:55] [32mINFO [0m [2mSELECT * FROM orders WHERE user_id = 77[0m  ([36m1.4ms[0m)
+[08:00:57] [32mINFO [0m [2mSELECT * FROM orders WHERE id = 55[0m  ([36m0.9ms[0m)
+[08:01:00] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 0[0m  ([36m2.8ms[0m)
+[08:01:02] [32mINFO [0m [2mSELECT * FROM users WHERE name ILIKE $1[0m  ([36m5.3ms[0m)
+[08:01:05] [32mINFO [0m [2mINSERT INTO orders (user_id, total) VALUES ($1, $2)[0m  ([36m12.4ms[0m)
+[08:01:07] [32mINFO [0m [2mUPDATE inventory SET qty = qty - 1 WHERE item_id = 88[0m  ([36m3.7ms[0m)
+[08:01:10] [32mINFO [0m Checkpoint complete: wrote [36m34 buffers[0m
+[08:01:12] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:01:14] [32mINFO [0m [2mSELECT * FROM orders LIMIT 50 OFFSET 0[0m  ([36m4.1ms[0m)
+[08:01:15] [33mWARN [0m Buffer pool pressure: [33m91% utilization[0m
+[08:01:16] [32mINFO [0m BGWriter flushed [36m128 pages[0m
+[08:01:17] [32mINFO [0m Buffer pool pressure: [32m74% utilization[0m
+[08:01:20] [32mINFO [0m [2mSELECT * FROM orders WHERE id = 99[0m  ([36m1.1ms[0m)
+[08:01:22] [32mINFO [0m [2mSELECT * FROM users WHERE id = 99[0m  ([36m0.8ms[0m)
+[08:01:25] [32mINFO [0m [2mINSERT INTO users (name, email) VALUES ($1, $2)[0m  ([36m7.6ms[0m)
+[08:01:28] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:01:30] [32mINFO [0m New connection from 127.0.0.1 (pid=[36m9103[0m)
+[08:01:31] [32mINFO [0m [2mSELECT * FROM users WHERE subscribed = true[0m  ([36m6.2ms[0m)
+[08:01:32] [32mINFO [0m [2mSELECT count(*) FROM users WHERE subscribed = true[0m  ([36m4.8ms[0m)
+[08:01:34] [32mINFO [0m [2mSELECT * FROM email_templates WHERE name = $1[0m  ([36m0.9ms[0m)
+[08:01:37] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 0[0m  ([36m3.0ms[0m)
+[08:01:38] [32mINFO [0m [2mINSERT INTO orders (user_id, total) VALUES ($1, $2)[0m  ([36m11.2ms[0m)
+[08:01:39] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:01:40] [1;31mERROR[0m Error in transaction: [1;31mnull value in column "amount" of "payments"[0m
+[08:01:40] [32mINFO [0m ROLLBACK
+[08:01:41] [32mINFO [0m Connection closed (pid=[36m9103[0m)
+[08:01:42] [33mWARN [0m Transaction rollback rate above threshold: [33m12% in last 5 min[0m
+[08:01:45] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:01:47] [32mINFO [0m [2mSELECT * FROM users WHERE id = 42[0m  ([36m0.9ms[0m)
+[08:01:50] [32mINFO [0m [2mSELECT * FROM orders LIMIT 50 OFFSET 0[0m  ([36m3.8ms[0m)
+[08:01:52] [32mINFO [0m [2mUPDATE orders SET status = $1 WHERE id = 99[0m  ([36m4.2ms[0m)
+[08:01:55] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:01:58] [32mINFO [0m Checkpoint complete: wrote [36m21 buffers[0m
+[08:02:03] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 0[0m  ([36m2.9ms[0m)
+[08:02:05] [32mINFO [0m New connection from 127.0.0.1 (pid=[36m9210[0m)
+[08:02:05] [32mINFO [0m BEGIN
+[08:02:05] [32mINFO [0m [2mINSERT INTO payments (order_id, amount, status) VALUES ($1, $2, $3)[0m  ([36m14.1ms[0m)
+[08:02:07] [32mINFO [0m [2mUPDATE orders SET status = 'paid' WHERE id = $1[0m  ([36m3.3ms[0m)
+[08:02:07] [32mINFO [0m COMMIT
+[08:02:07] [32mINFO [0m Connection closed (pid=[36m9210[0m)
+[08:02:08] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:02:10] [32mINFO [0m [2mSELECT * FROM reports JOIN events ON reports.id = events.report_id[0m  ([36m308ms[0m)
+[08:02:12] [32mINFO [0m New connection from 127.0.0.1 (pid=[36m9301[0m)
+[08:02:13] [32mINFO [0m [2mDELETE FROM sessions WHERE expires_at < now()[0m  ([36m28.4ms[0m) [[36m87 rows[0m]
+[08:02:14] [32mINFO [0m Connection closed (pid=[36m9301[0m)
+[08:02:15] [32mINFO [0m [2mSELECT * FROM users LIMIT 50 OFFSET 0[0m  ([36m3.1ms[0m)
+[08:02:16] [32mINFO [0m [2mINSERT INTO orders (user_id, total) VALUES ($1, $2)[0m  ([36m10.8ms[0m)
+[08:02:18] [32mINFO [0m [2mSELECT 1[0m  ([36m0.1ms[0m)
+[08:02:20] [32mINFO [0m Received shutdown request
+[08:02:21] [32mINFO [0m Waiting for active connections to close
+[08:02:21] [32mINFO [0m Active connections: [36m2[0m
+[08:02:21] [32mINFO [0m Active connections: [36m0[0m
+[08:02:22] [32mINFO [0m Checkpoint complete: wrote [36m8 buffers[0m
+[08:02:22] [32mINFO [0m Database system is shut down

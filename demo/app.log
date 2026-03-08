@@ -1,0 +1,109 @@
+[08:00:01] [32mINFO [0m Starting application server on port [36m8080[0m
+[08:00:01] [32mINFO [0m PID: [36m12345[0m
+[08:00:01] [32mINFO [0m Environment: [36mproduction[0m
+[08:00:02] [32mINFO [0m Loading configuration from [33mconfig.yaml[0m
+[08:00:02] [32mINFO [0m Config loaded: log_level=INFO, workers=4, timeout=30s
+[08:00:02] [32mINFO [0m Connecting to database at [36mlocalhost:5432[0m
+[08:00:03] [32mINFO [0m Database connection established
+[08:00:03] [32mINFO [0m Connection pool size: 10
+[08:00:03] [32mINFO [0m Running database migrations
+[08:00:04] [32mINFO [0m Migration 20240101_init: already applied
+[08:00:04] [32mINFO [0m Migration 20240201_add_orders: already applied
+[08:00:04] [32mINFO [0m Migration 20240301_add_payments: [32mapplying[0m
+[08:00:04] [32mINFO [0m Migrations complete ([36m3 applied[0m)
+[08:00:05] [32mINFO [0m Registering routes
+[08:00:05] [32mINFO [0m   GET  /api/health
+[08:00:05] [32mINFO [0m   GET  /api/users
+[08:00:05] [32mINFO [0m   POST /api/users
+[08:00:05] [32mINFO [0m   GET  /api/orders
+[08:00:05] [32mINFO [0m   POST /api/orders
+[08:00:05] [32mINFO [0m   POST /api/payments
+[08:00:05] [32mINFO [0m HTTP server ready
+[08:00:08] [32mINFO [0m Worker 1 started (pid=12346)
+[08:00:08] [32mINFO [0m Worker 2 started (pid=12347)
+[08:00:08] [32mINFO [0m Worker 3 started (pid=12348)
+[08:00:08] [32mINFO [0m Worker 4 started (pid=12349)
+[08:00:10] [32mINFO [0m GET /api/health [32m200[0m (2ms)
+[08:00:12] [32mINFO [0m GET /api/health [32m200[0m (1ms)
+[08:00:15] [32mINFO [0m GET /api/users [32m200[0m (12ms)
+[08:00:18] [32mINFO [0m GET /api/users?page=2 [32m200[0m (10ms)
+[08:00:20] [32mINFO [0m POST /api/users [32m201[0m (45ms)
+[08:00:21] [32mINFO [0m Email verification sent to new user (id=1042)
+[08:00:23] [32mINFO [0m GET /api/users/1042 [32m200[0m (6ms)
+[08:00:25] [33mWARN [0m Slow response: GET /api/reports took [33m520ms[0m
+[08:00:26] [32mINFO [0m GET /api/users/42 [32m200[0m (8ms)
+[08:00:28] [32mINFO [0m GET /api/orders [32m200[0m (14ms)
+[08:00:30] [32mINFO [0m GET /api/users/42 [32m200[0m (8ms)
+[08:00:32] [32mINFO [0m PATCH /api/users/42 [32m200[0m (22ms)
+[08:00:35] [32mINFO [0m DELETE /api/users/13 [32m204[0m (18ms)
+[08:00:36] [32mINFO [0m Audit log: user 13 deleted by admin (id=1)
+[08:00:38] [32mINFO [0m GET /api/health [32m200[0m (1ms)
+[08:00:40] [33mWARN [0m Retry attempt [33m1/3[0m for downstream service
+[08:00:41] [33mWARN [0m Retry attempt [33m2/3[0m for downstream service
+[08:00:42] [1;31mERROR[0m Downstream service unavailable: [1;31mconnection refused[0m
+[08:00:43] [32mINFO [0m Circuit breaker opened for downstream service
+[08:00:44] [33mWARN [0m Requests to downstream service will fail fast for 30s
+[08:00:45] [32mINFO [0m GET /api/users [32m200[0m (11ms)
+[08:00:48] [32mINFO [0m POST /api/orders [32m201[0m (55ms)
+[08:00:50] [32mINFO [0m GET /api/health [32m200[0m (1ms)
+[08:00:53] [32mINFO [0m GET /api/users/77 [32m200[0m (7ms)
+[08:00:55] [33mWARN [0m Rate limit approaching for IP 203.0.113.42: [33m88/100 req/min[0m
+[08:00:57] [32mINFO [0m GET /api/orders/55 [32m200[0m (9ms)
+[08:01:00] [32mINFO [0m GET /api/users [32m200[0m (11ms)
+[08:01:02] [32mINFO [0m GET /api/users?search=alice [32m200[0m (18ms)
+[08:01:05] [32mINFO [0m POST /api/orders [32m201[0m (67ms)
+[08:01:07] [32mINFO [0m Inventory updated: item 88 qty=14
+[08:01:10] [32mINFO [0m Cache hit ratio: [36m84%[0m
+[08:01:12] [32mINFO [0m GET /api/health [32m200[0m (2ms)
+[08:01:14] [32mINFO [0m GET /api/orders [32m200[0m (13ms)
+[08:01:15] [33mWARN [0m Memory usage high: [33m78% of 512MB[0m
+[08:01:16] [32mINFO [0m GC triggered: freed 42MB
+[08:01:17] [32mINFO [0m Memory usage: [32m61% of 512MB[0m
+[08:01:20] [32mINFO [0m GET /api/orders/99 [32m200[0m (9ms)
+[08:01:22] [32mINFO [0m GET /api/users/99 [32m200[0m (6ms)
+[08:01:25] [32mINFO [0m POST /api/users [32m201[0m (38ms)
+[08:01:28] [32mINFO [0m GET /api/health [32m200[0m (1ms)
+[08:01:30] [32mINFO [0m Background job started: [36msend_digest_emails[0m
+[08:01:31] [32mINFO [0m Digest job: loading subscriber list
+[08:01:32] [32mINFO [0m Digest job: 142 subscribers found
+[08:01:33] [32mINFO [0m Digest job: rendering templates
+[08:01:34] [32mINFO [0m Digest job: dispatching via SMTP relay
+[08:01:35] [32mINFO [0m Background job completed: [36msend_digest_emails[0m (sent [36m142 emails[0m)
+[08:01:37] [32mINFO [0m GET /api/users [32m200[0m (10ms)
+[08:01:38] [32mINFO [0m POST /api/orders [32m201[0m (71ms)
+[08:01:39] [32mINFO [0m GET /api/health [32m200[0m (2ms)
+[08:01:40] [1;31mERROR[0m Unhandled exception in /api/payments: [1;31mNullPointerException[0m
+[08:01:40] [1;31mERROR[0m   at payments.handler:88
+[08:01:40] [1;31mERROR[0m   at middleware.chain:34
+[08:01:40] [1;31mERROR[0m   at server.dispatch:12
+[08:01:41] [32mINFO [0m POST /api/payments [31m500[0m (3ms)
+[08:01:42] [33mWARN [0m 3 errors in last 60s on /api/payments
+[08:01:43] [32mINFO [0m Alert sent to on-call: payments endpoint errors
+[08:01:45] [32mINFO [0m GET /api/health [32m200[0m (2ms)
+[08:01:47] [32mINFO [0m GET /api/users/42 [32m200[0m (7ms)
+[08:01:50] [32mINFO [0m GET /api/orders [32m200[0m (12ms)
+[08:01:52] [32mINFO [0m PATCH /api/orders/99 [32m200[0m (25ms)
+[08:01:55] [32mINFO [0m GET /api/health [32m200[0m (1ms)
+[08:01:58] [33mWARN [0m Disk usage at [33m72%[0m on /var/log
+[08:02:00] [32mINFO [0m Circuit breaker closed, downstream service recovered
+[08:02:01] [32mINFO [0m Resuming normal request flow to downstream service
+[08:02:03] [32mINFO [0m GET /api/users [32m200[0m (13ms)
+[08:02:05] [32mINFO [0m POST /api/payments [32m201[0m (55ms)
+[08:02:07] [32mINFO [0m Payment processed: order 99 amount=$149.99
+[08:02:08] [32mINFO [0m GET /api/health [32m200[0m (1ms)
+[08:02:10] [32mINFO [0m GET /api/reports [32m200[0m (310ms)
+[08:02:12] [32mINFO [0m Background job started: [36mcleanup_expired_sessions[0m
+[08:02:13] [32mINFO [0m Cleanup job: removed 87 expired sessions
+[08:02:14] [32mINFO [0m Background job completed: [36mcleanup_expired_sessions[0m
+[08:02:15] [32mINFO [0m GET /api/users [32m200[0m (11ms)
+[08:02:16] [32mINFO [0m POST /api/orders [32m201[0m (62ms)
+[08:02:18] [32mINFO [0m GET /api/health [32m200[0m (2ms)
+[08:02:20] [32mINFO [0m Graceful shutdown initiated
+[08:02:20] [32mINFO [0m SIGTERM received
+[08:02:20] [32mINFO [0m Stopping health check endpoint
+[08:02:21] [32mINFO [0m Waiting for in-flight requests to complete
+[08:02:21] [32mINFO [0m In-flight: 3 requests remaining
+[08:02:21] [32mINFO [0m In-flight: 1 request remaining
+[08:02:22] [32mINFO [0m All requests completed
+[08:02:22] [32mINFO [0m Closing database connection pool
+[08:02:22] [32mINFO [0m Server stopped

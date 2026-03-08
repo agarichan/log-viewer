@@ -1,0 +1,11 @@
+[project]
+name = "log-viewer"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["textual>=0.80"]
+
+[project.scripts]
+log-viewer = "log_viewer.app:main"
+
+[tool.uv]
+package = true

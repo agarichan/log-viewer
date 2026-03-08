@@ -1,0 +1,6 @@
+[tools]
+uv = "latest"
+
+[tasks.demo]
+description = "Run log-viewer with demo log files"
+run = "uv run log-viewer app=demo/app.log db=demo/db.log"
